@@ -181,81 +181,10 @@ The reported comparisons are outcomes from the evaluated seed-42 runs. They shou
 
 ## Repository Contents
 
-The repository should contain the source code and notebooks needed to inspect and reproduce the experiments. A suggested organization is:
-
-```text
-PhytoFactor-HPCTR/
-│
-├── README.md
-├── LICENSE
-├── requirements.txt
-│
-├── notebooks/
-│   ├── 01_dataset_preparation.ipynb
-│   ├── 02_model_training.ipynb
-│   ├── 03_baseline_experiments.ipynb
-│   ├── 04_ablation_studies.ipynb
-│   └── 05_test_evaluation.ipynb
-│
-├── src/
-│   ├── dataset.py
-│   ├── model.py
-│   ├── hpctr.py
-│   ├── losses.py
-│   ├── metrics.py
-│   └── utils.py
-│
-├── configs/
-│   └── config.yaml
-│
-├── results/
-│   └── .gitkeep
-│
-└── figures/
-    └── .gitkeep
-```
-
+The repository should contain the source code and notebooks needed to inspect and reproduce the experiments. 
 This is a **suggested layout**, not a claim that every listed file is already present. Adjust the tree to match the actual files committed to the repository. Do not upload the PlantSeg dataset or large checkpoints unless you have the rights and a suitable hosting arrangement.
 
-## Getting Started
 
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/Hiron0909/PhytoFactor-HPCTR.git
-cd PhytoFactor-HPCTR
-```
-
-### 2. Create a Python environment
-
-```bash
-python -m venv .venv
-source .venv/bin/activate
-```
-
-On Windows:
-
-```powershell
-.venv\Scripts\activate
-```
-
-### 3. Install dependencies
-
-If a `requirements.txt` file is provided:
-
-```bash
-pip install -r requirements.txt
-```
-
-The model-profile environment reported in the paper used Python 3.10.19 and PyTorch 2.5.1 with CUDA 12.4. Training and inference require a compatible PyTorch installation and a GPU with sufficient memory. Exact package versions should be taken from the repository's environment or requirements file.
-
-### 4. Prepare the dataset
-
-Download the PlantSeg v4 package from the official dataset source and arrange the files according to the dataset loader implemented in the repository. Keep the original train/validation/test assignments. The expected split counts are 7,916, 1,247, and 2,295 images, respectively.
-
-### 5. Run the notebooks or scripts
-
-Use the training and evaluation entry points actually provided in the repository. The notebook and script names in the suggested directory tree above are examples; replace them with the exact commands and filenames after the code has been uploaded.
 
 ## Reproducing the Experiments
 
@@ -293,18 +222,8 @@ The results should be interpreted in light of the limitations discussed in the p
 - Factorized mIoU is not directly comparable with conventional per-pixel semantic-segmentation mIoU reported by other studies.
 - Reported improvements over matched baselines are based on the evaluated runs and do not establish statistical significance or stable component effects.
 
-## Citation
 
-If you use this code or build on this work, please cite the associated paper:
 
-```text
-Faisal Iqbal Hiron, Md. Maksudul Hasan, Umme Habiba Antora, and Md. Anwar Hossain.
-PhytoFactor-HPCTR: Taxonomy-Aware Prototype-Conditioned Task Routing for Joint Plant
-Disease Recognition, Lesion Segmentation, and Coverage Estimation.
-Frontiers in Plant Science.
-```
-
-Add the final volume, article number, year, and DOI here once the publication details are available.
 
 ## Data Availability
 
